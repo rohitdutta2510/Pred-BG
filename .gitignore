@@ -1,0 +1,8 @@
+# labels + features (2.3 GB): back up separately
+data_bg_*/
+# BudgetGuidance's greedy reference runs (229 MB)
+reference/
+__pycache__/
+logs/
+verification
+*.pyc

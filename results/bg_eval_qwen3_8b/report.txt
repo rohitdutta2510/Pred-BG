@@ -1,0 +1,47 @@
+
+=== senfu/Qwen3-8B-BG: math500 test, 4 samples per question, T=0.6, top_p=0.95, max_tokens = budget + 4096 ===
+
+run                                      kind      avg budget questions        accuracy thinking  output  capped
+math500_test_uniform_B128                uniform        128.0       500  0.853 +- 0.013      167    1082    4.0%
+math500_test_bg_qwen3_8b_s4_exact_B128   allocated      128.0       500  0.852 +- 0.013      167    1097    4.2%
+math500_test_uniform_B256                uniform        256.0       500  0.856 +- 0.013      296    1274    5.2%
+math500_test_bg_qwen3_8b_s4_exact_B256   allocated      256.0       500  0.869 +- 0.012      291    1195    3.6%
+math500_test_uniform_B384                uniform        384.0       500  0.858 +- 0.013      422    1365    5.0%
+math500_test_bg_qwen3_8b_s4_exact_B384   allocated      384.0       500  0.867 +- 0.013      417    1258    2.1%
+math500_test_uniform_B512                uniform        512.0       500  0.863 +- 0.013      546    1542    6.0%
+math500_test_bg_qwen3_8b_s4_exact_B512   allocated      512.0       500  0.866 +- 0.012      527    1364    2.4%
+math500_test_uniform_B768                uniform        768.0       500  0.864 +- 0.013      799    1725    4.8%
+math500_test_bg_qwen3_8b_s4_exact_B768   allocated      768.0       500  0.888 +- 0.011      768    1559    1.7%
+math500_test_uniform_B1024               uniform       1024.0       500  0.866 +- 0.013     1049    1961    4.9%
+math500_test_bg_qwen3_8b_s4_exact_B1024  allocated     1024.0       500  0.895 +- 0.011     1005    1780    1.5%
+math500_test_uniform_B1536               uniform       1536.0       500  0.894 +- 0.012     1507    2354    3.6%
+math500_test_bg_qwen3_8b_s4_exact_B1536  allocated     1535.7       500  0.907 +- 0.011     1422    2160    1.5%
+math500_test_uniform_B2048               uniform       2048.0       500  0.904 +- 0.011     1888    2693    2.9%
+math500_test_bg_qwen3_8b_s4_exact_B2048  allocated     2047.7       500  0.918 +- 0.010     1852    2576    1.1%
+math500_test_uniform_B2560               uniform       2560.0       500  0.914 +- 0.010     2199    2962    1.6%
+math500_test_bg_qwen3_8b_s4_exact_B2560  allocated     2559.7       500  0.913 +- 0.010     2222    2969    1.6%
+math500_test_uniform_B3072               uniform       3072.0       500  0.916 +- 0.010     2439    3201    1.8%
+math500_test_uniform_B4096               uniform       4096.0       500  0.921 +- 0.010     2793    3525    1.1%
+
+Allocated vs uniform at the same average budget (paired on questions):
+  run                                      budget questions     accuracy diff  output-token diff
+  math500_test_bg_qwen3_8b_s4_exact_B128      128       500   -0.002 +- 0.007                +16
+  math500_test_bg_qwen3_8b_s4_exact_B256      256       500   +0.013 +- 0.008                -79
+  math500_test_bg_qwen3_8b_s4_exact_B384      384       500   +0.009 +- 0.008               -107
+  math500_test_bg_qwen3_8b_s4_exact_B512      512       500   +0.003 +- 0.008               -178
+  math500_test_bg_qwen3_8b_s4_exact_B768      768       500   +0.025 +- 0.008               -166
+  math500_test_bg_qwen3_8b_s4_exact_B1024    1024       500   +0.029 +- 0.009               -181
+  math500_test_bg_qwen3_8b_s4_exact_B1536    1536       500   +0.013 +- 0.007               -194
+  math500_test_bg_qwen3_8b_s4_exact_B2048    2048       500   +0.014 +- 0.006               -117
+  math500_test_bg_qwen3_8b_s4_exact_B2560    2560       500   -0.001 +- 0.005                 +8
+
+Cheapest uniform run at least as accurate as each allocated run:
+  math500_test_bg_qwen3_8b_s4_exact_B128: accuracy 0.852 with 1097 output tokens; math500_test_uniform_B128 reaches 0.853 with 1082 (+1% tokens for allocation)
+  math500_test_bg_qwen3_8b_s4_exact_B256: accuracy 0.869 with 1195 output tokens; math500_test_uniform_B1536 reaches 0.894 with 2354 (-49% tokens for allocation)
+  math500_test_bg_qwen3_8b_s4_exact_B384: accuracy 0.867 with 1258 output tokens; math500_test_uniform_B1536 reaches 0.894 with 2354 (-47% tokens for allocation)
+  math500_test_bg_qwen3_8b_s4_exact_B512: accuracy 0.866 with 1364 output tokens; math500_test_uniform_B1024 reaches 0.866 with 1961 (-30% tokens for allocation)
+  math500_test_bg_qwen3_8b_s4_exact_B768: accuracy 0.888 with 1559 output tokens; math500_test_uniform_B1536 reaches 0.894 with 2354 (-34% tokens for allocation)
+  math500_test_bg_qwen3_8b_s4_exact_B1024: accuracy 0.895 with 1780 output tokens; math500_test_uniform_B2048 reaches 0.904 with 2693 (-34% tokens for allocation)
+  math500_test_bg_qwen3_8b_s4_exact_B1536: accuracy 0.907 with 2160 output tokens; math500_test_uniform_B2560 reaches 0.914 with 2962 (-27% tokens for allocation)
+  math500_test_bg_qwen3_8b_s4_exact_B2048: accuracy 0.918 with 2576 output tokens; math500_test_uniform_B4096 reaches 0.921 with 3525 (-27% tokens for allocation)
+  math500_test_bg_qwen3_8b_s4_exact_B2560: accuracy 0.913 with 2969 output tokens; math500_test_uniform_B2560 reaches 0.914 with 2962 (+0% tokens for allocation)

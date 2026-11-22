@@ -1,0 +1,101 @@
+2 groups of runs with different generation settings; each is reported on its own
+
+=== senfu/DeepSeek-R1-Distill-Qwen-7B-BG: gsm8k test, 4 samples per question, T=0.6, top_p=0.95, max_tokens = budget + 4096 ===
+
+run                                      kind      avg budget questions        accuracy thinking  output  capped
+gsm8k_test_uniform_B128                  uniform        128.0      1319  0.869 +- 0.008      125     404    0.0%
+gsm8k_test_bg_7b_s4_exact_B128           allocated      128.0      1319  0.877 +- 0.007      127     416    0.1%
+gsm8k_test_uniform_B256                  uniform        256.0      1319  0.869 +- 0.008      187     458    0.0%
+gsm8k_test_bg_7b_s4_exact_B256           allocated      256.0      1319  0.885 +- 0.007      228     513    0.3%
+gsm8k_test_uniform_B384                  uniform        384.0      1319  0.878 +- 0.007      281     528    0.1%
+gsm8k_test_bg_7b_s4_exact_B384           allocated      384.0      1319  0.894 +- 0.007      328     604    0.3%
+gsm8k_test_uniform_B512                  uniform        512.0      1319  0.887 +- 0.007      393     623    0.3%
+gsm8k_test_bg_7b_s4_exact_B512           allocated      512.0      1319  0.897 +- 0.007      422     688    0.4%
+gsm8k_test_uniform_B768                  uniform        768.0      1319  0.904 +- 0.007      569     802    0.4%
+gsm8k_test_bg_7b_s4_exact_B768           allocated      767.8      1319  0.904 +- 0.007      578     829    0.4%
+gsm8k_test_uniform_B1024                 uniform       1024.0      1319  0.903 +- 0.007      688     946    0.6%
+gsm8k_test_bg_7b_s4_exact_B1024          allocated     1023.3      1319  0.903 +- 0.007      663     899    0.2%
+gsm8k_test_uniform_B1536                 uniform       1536.0      1319  0.901 +- 0.007      833    1096    0.4%
+gsm8k_test_bg_7b_s4_exact_B1536          allocated     1533.7      1319  0.905 +- 0.007      792    1044    0.3%
+gsm8k_test_uniform_B2048                 uniform       2048.0      1319  0.906 +- 0.007      918    1178    0.4%
+gsm8k_test_bg_7b_s4_exact_B2048          allocated     2044.3      1319  0.904 +- 0.007      883    1134    0.3%
+gsm8k_test_uniform_B2560                 uniform       2560.0      1319  0.903 +- 0.007      967    1231    0.4%
+gsm8k_test_bg_7b_s4_exact_B2560          allocated     2411.0      1319  0.907 +- 0.007      941    1194    0.3%
+gsm8k_test_uniform_B3072                 uniform       3072.0      1319  0.903 +- 0.007     1007    1280    0.4%
+gsm8k_test_bg_7b_s4_exact_B3072          allocated     2425.3      1319  0.905 +- 0.007      937    1194    0.4%
+gsm8k_test_uniform_B4096                 uniform       4096.0      1319  0.904 +- 0.007     1030    1301    0.3%
+
+Allocated vs uniform at the same average budget (paired on questions):
+  run                                      budget questions     accuracy diff  output-token diff
+  gsm8k_test_bg_7b_s4_exact_B128              128      1319   +0.007 +- 0.005                +11
+  gsm8k_test_bg_7b_s4_exact_B256              256      1319   +0.016 +- 0.005                +56
+  gsm8k_test_bg_7b_s4_exact_B384              384      1319   +0.016 +- 0.005                +75
+  gsm8k_test_bg_7b_s4_exact_B512              512      1319   +0.010 +- 0.004                +65
+  gsm8k_test_bg_7b_s4_exact_B768              768      1319   +0.000 +- 0.004                +27
+  gsm8k_test_bg_7b_s4_exact_B1024            1024      1319   -0.000 +- 0.004                -47
+  gsm8k_test_bg_7b_s4_exact_B1536            1536      1319   +0.004 +- 0.003                -52
+  gsm8k_test_bg_7b_s4_exact_B2048            2048      1319   -0.002 +- 0.003                -43
+  gsm8k_test_bg_7b_s4_exact_B2560            2560      1319   +0.003 +- 0.004                -37
+  gsm8k_test_bg_7b_s4_exact_B3072            3072      1319   +0.002 +- 0.004                -86
+
+Cheapest uniform run at least as accurate as each allocated run:
+  gsm8k_test_bg_7b_s4_exact_B128: accuracy 0.877 with 416 output tokens; gsm8k_test_uniform_B384 reaches 0.878 with 528 (-21% tokens for allocation)
+  gsm8k_test_bg_7b_s4_exact_B256: accuracy 0.885 with 513 output tokens; gsm8k_test_uniform_B512 reaches 0.887 with 623 (-18% tokens for allocation)
+  gsm8k_test_bg_7b_s4_exact_B384: accuracy 0.894 with 604 output tokens; gsm8k_test_uniform_B768 reaches 0.904 with 802 (-25% tokens for allocation)
+  gsm8k_test_bg_7b_s4_exact_B512: accuracy 0.897 with 688 output tokens; gsm8k_test_uniform_B768 reaches 0.904 with 802 (-14% tokens for allocation)
+  gsm8k_test_bg_7b_s4_exact_B768: accuracy 0.904 with 829 output tokens; gsm8k_test_uniform_B2048 reaches 0.906 with 1178 (-30% tokens for allocation)
+  gsm8k_test_bg_7b_s4_exact_B1024: accuracy 0.903 with 899 output tokens; gsm8k_test_uniform_B768 reaches 0.904 with 802 (+12% tokens for allocation)
+  gsm8k_test_bg_7b_s4_exact_B1536: accuracy 0.905 with 1044 output tokens; gsm8k_test_uniform_B2048 reaches 0.906 with 1178 (-11% tokens for allocation)
+  gsm8k_test_bg_7b_s4_exact_B2048: accuracy 0.904 with 1134 output tokens; gsm8k_test_uniform_B2048 reaches 0.906 with 1178 (-4% tokens for allocation)
+  gsm8k_test_bg_7b_s4_exact_B2560: accuracy 0.907 with 1194 output tokens; no uniform run reaches it
+  gsm8k_test_bg_7b_s4_exact_B3072: accuracy 0.905 with 1194 output tokens; gsm8k_test_uniform_B2048 reaches 0.906 with 1178 (+1% tokens for allocation)
+
+=== senfu/DeepSeek-R1-Distill-Qwen-7B-BG: math500 test, 4 samples per question, T=0.6, top_p=0.95, max_tokens = budget + 4096 ===
+
+run                                      kind      avg budget questions        accuracy thinking  output  capped
+math500_test_uniform_B128                uniform        128.0       500  0.787 +- 0.015      140     734    0.9%
+math500_test_bg_7b_s4_exact_B128         allocated      128.0       500  0.806 +- 0.015      135     768    1.9%
+math500_test_uniform_B256                uniform        256.0       500  0.792 +- 0.014      242     849    1.7%
+math500_test_bg_7b_s4_exact_B256         allocated      256.0       500  0.821 +- 0.014      254    1032    4.5%
+math500_test_uniform_B384                uniform        384.0       500  0.811 +- 0.014      369    1078    4.0%
+math500_test_bg_7b_s4_exact_B384         allocated      384.0       500  0.844 +- 0.013      378    1293    6.9%
+math500_test_uniform_B512                uniform        512.0       500  0.821 +- 0.014      500    1318    5.9%
+math500_test_bg_7b_s4_exact_B512         allocated      512.0       500  0.839 +- 0.014      500    1467    8.2%
+math500_test_uniform_B768                uniform        768.0       500  0.848 +- 0.013      746    1759    8.9%
+math500_test_bg_7b_s4_exact_B768         allocated      768.0       500  0.853 +- 0.013      739    1669    7.6%
+math500_test_uniform_B1024               uniform       1024.0       500  0.856 +- 0.013      970    2052   10.4%
+math500_test_bg_7b_s4_exact_B1024        allocated     1024.0       500  0.870 +- 0.012      966    1880    7.8%
+math500_test_uniform_B1536               uniform       1536.0       500  0.857 +- 0.013     1366    2411   11.7%
+math500_test_bg_7b_s4_exact_B1536        allocated     1536.0       500  0.885 +- 0.011     1359    2207    7.2%
+math500_test_uniform_B2048               uniform       2048.0       500  0.874 +- 0.012     1666    2629    9.8%
+math500_test_bg_7b_s4_exact_B2048        allocated     2048.0       500  0.892 +- 0.011     1678    2485    7.0%
+math500_test_uniform_B2560               uniform       2560.0       500  0.876 +- 0.012     1920    2842    9.4%
+math500_test_bg_7b_s4_exact_B2560        allocated     2560.0       500  0.898 +- 0.011     1970    2763    7.1%
+math500_test_uniform_B3072               uniform       3072.0       500  0.888 +- 0.012     2104    2926    7.5%
+math500_test_bg_7b_s4_exact_B3072        allocated     3072.0       500  0.894 +- 0.011     2204    2994    6.6%
+math500_test_uniform_B4096               uniform       4096.0       500  0.897 +- 0.011     2417    3244    6.8%
+
+Allocated vs uniform at the same average budget (paired on questions):
+  run                                      budget questions     accuracy diff  output-token diff
+  math500_test_bg_7b_s4_exact_B128            128       500   +0.019 +- 0.009                +35
+  math500_test_bg_7b_s4_exact_B256            256       500   +0.028 +- 0.009               +183
+  math500_test_bg_7b_s4_exact_B384            384       500   +0.033 +- 0.009               +216
+  math500_test_bg_7b_s4_exact_B512            512       500   +0.018 +- 0.009               +149
+  math500_test_bg_7b_s4_exact_B768            768       500   +0.004 +- 0.009                -91
+  math500_test_bg_7b_s4_exact_B1024          1024       500   +0.014 +- 0.009               -172
+  math500_test_bg_7b_s4_exact_B1536          1536       500   +0.029 +- 0.008               -204
+  math500_test_bg_7b_s4_exact_B2048          2048       500   +0.018 +- 0.008               -145
+  math500_test_bg_7b_s4_exact_B2560          2560       500   +0.021 +- 0.007                -79
+  math500_test_bg_7b_s4_exact_B3072          3072       500   +0.006 +- 0.007                +68
+
+Cheapest uniform run at least as accurate as each allocated run:
+  math500_test_bg_7b_s4_exact_B128: accuracy 0.806 with 768 output tokens; math500_test_uniform_B384 reaches 0.811 with 1078 (-29% tokens for allocation)
+  math500_test_bg_7b_s4_exact_B256: accuracy 0.821 with 1032 output tokens; math500_test_uniform_B512 reaches 0.821 with 1318 (-22% tokens for allocation)
+  math500_test_bg_7b_s4_exact_B384: accuracy 0.844 with 1293 output tokens; math500_test_uniform_B768 reaches 0.848 with 1759 (-26% tokens for allocation)
+  math500_test_bg_7b_s4_exact_B512: accuracy 0.839 with 1467 output tokens; math500_test_uniform_B768 reaches 0.848 with 1759 (-17% tokens for allocation)
+  math500_test_bg_7b_s4_exact_B768: accuracy 0.853 with 1669 output tokens; math500_test_uniform_B1024 reaches 0.856 with 2052 (-19% tokens for allocation)
+  math500_test_bg_7b_s4_exact_B1024: accuracy 0.870 with 1880 output tokens; math500_test_uniform_B2048 reaches 0.874 with 2629 (-28% tokens for allocation)
+  math500_test_bg_7b_s4_exact_B1536: accuracy 0.885 with 2207 output tokens; math500_test_uniform_B3072 reaches 0.888 with 2926 (-25% tokens for allocation)
+  math500_test_bg_7b_s4_exact_B2048: accuracy 0.892 with 2485 output tokens; math500_test_uniform_B4096 reaches 0.897 with 3244 (-23% tokens for allocation)
+  math500_test_bg_7b_s4_exact_B2560: accuracy 0.898 with 2763 output tokens; no uniform run reaches it
+  math500_test_bg_7b_s4_exact_B3072: accuracy 0.894 with 2994 output tokens; math500_test_uniform_B4096 reaches 0.897 with 3244 (-8% tokens for allocation)
