@@ -1,0 +1,103 @@
+MATH-500: 6000 train questions, 500 test questions; 8 variants x 3 learning rates x 3 seeds (11s loading)
+  A              lr 0.001 seed 0: epoch  29, val 0.0413, test 0.0401, r 0.671, primary gain +1.56 pts (14s)
+  A              lr 0.001 seed 1: epoch  27, val 0.0449, test 0.0392, r 0.679, primary gain +1.50 pts (14s)
+  A              lr 0.001 seed 2: epoch  70, val 0.0403, test 0.0390, r 0.686, primary gain +1.33 pts (27s)
+  A              lr 0.0003 seed 0: epoch  37, val 0.0411, test 0.0399, r 0.673, primary gain +1.22 pts (14s)
+  A              lr 0.0003 seed 1: epoch  33, val 0.0455, test 0.0387, r 0.683, primary gain +1.45 pts (15s)
+  A              lr 0.0003 seed 2: epoch  73, val 0.0401, test 0.0388, r 0.685, primary gain +0.99 pts (26s)
+  A              lr 0.0001 seed 0: epoch  37, val 0.0409, test 0.0396, r 0.675, primary gain +0.85 pts (15s)
+  A              lr 0.0001 seed 1: epoch  58, val 0.0451, test 0.0387, r 0.684, primary gain +1.22 pts (21s)
+  A              lr 0.0001 seed 2: epoch 109, val 0.0395, test 0.0392, r 0.684, primary gain +1.30 pts (37s)
+  B              lr 0.001 seed 0: epoch   3, val 0.0403, test 0.0399, r 0.672, primary gain +1.22 pts (5s)
+  B              lr 0.001 seed 1: epoch   4, val 0.0444, test 0.0388, r 0.685, primary gain +1.32 pts (5s)
+  B              lr 0.001 seed 2: epoch   2, val 0.0415, test 0.0393, r 0.673, primary gain +1.13 pts (4s)
+  B              lr 0.0003 seed 0: epoch   3, val 0.0402, test 0.0392, r 0.681, primary gain +1.16 pts (5s)
+  B              lr 0.0003 seed 1: epoch   4, val 0.0437, test 0.0376, r 0.691, primary gain +1.34 pts (5s)
+  B              lr 0.0003 seed 2: epoch   5, val 0.0393, test 0.0379, r 0.690, primary gain +1.10 pts (5s)
+  B              lr 0.0001 seed 0: epoch   3, val 0.0401, test 0.0397, r 0.672, primary gain +1.42 pts (5s)
+  B              lr 0.0001 seed 1: epoch  14, val 0.0434, test 0.0363, r 0.700, primary gain +1.39 pts (6s)
+  B              lr 0.0001 seed 2: epoch  15, val 0.0384, test 0.0386, r 0.678, primary gain +0.62 pts (7s)
+  C              lr 0.001 seed 0: epoch   2, val 0.0419, test 0.0406, r 0.669, primary gain +1.07 pts (4s)
+  C              lr 0.001 seed 1: epoch   3, val 0.0452, test 0.0416, r 0.651, primary gain +1.08 pts (4s)
+  C              lr 0.001 seed 2: epoch   8, val 0.0397, test 0.0410, r 0.676, primary gain +1.39 pts (5s)
+  C              lr 0.0003 seed 0: epoch   2, val 0.0407, test 0.0392, r 0.677, primary gain +0.83 pts (4s)
+  C              lr 0.0003 seed 1: epoch   9, val 0.0439, test 0.0372, r 0.698, primary gain +1.53 pts (6s)
+  C              lr 0.0003 seed 2: epoch   9, val 0.0389, test 0.0375, r 0.701, primary gain +1.28 pts (6s)
+  C              lr 0.0001 seed 0: epoch   3, val 0.0409, test 0.0389, r 0.688, primary gain +1.11 pts (5s)
+  C              lr 0.0001 seed 1: epoch  10, val 0.0430, test 0.0367, r 0.701, primary gain +1.37 pts (6s)
+  C              lr 0.0001 seed 2: epoch  13, val 0.0376, test 0.0365, r 0.701, primary gain +1.37 pts (7s)
+  C-level        lr 0.001 seed 0: epoch   2, val 0.0430, test 0.0431, r 0.654, primary gain +1.11 pts (4s)
+  C-level        lr 0.001 seed 1: epoch   3, val 0.0444, test 0.0397, r 0.676, primary gain +1.13 pts (5s)
+  C-level        lr 0.001 seed 2: epoch   5, val 0.0401, test 0.0426, r 0.649, primary gain +1.18 pts (5s)
+  C-level        lr 0.0003 seed 0: epoch   2, val 0.0413, test 0.0407, r 0.669, primary gain +1.19 pts (5s)
+  C-level        lr 0.0003 seed 1: epoch   3, val 0.0444, test 0.0380, r 0.686, primary gain +0.97 pts (5s)
+  C-level        lr 0.0003 seed 2: epoch   5, val 0.0387, test 0.0371, r 0.694, primary gain +1.35 pts (5s)
+  C-level        lr 0.0001 seed 0: epoch   5, val 0.0409, test 0.0393, r 0.681, primary gain +1.46 pts (5s)
+  C-level        lr 0.0001 seed 1: epoch  14, val 0.0441, test 0.0384, r 0.690, primary gain +1.08 pts (7s)
+  C-level        lr 0.0001 seed 2: epoch  10, val 0.0385, test 0.0379, r 0.688, primary gain +1.21 pts (6s)
+  C-subject      lr 0.001 seed 0: epoch   3, val 0.0426, test 0.0405, r 0.671, primary gain +0.77 pts (5s)
+  C-subject      lr 0.001 seed 1: epoch   7, val 0.0453, test 0.0445, r 0.633, primary gain +1.43 pts (5s)
+  C-subject      lr 0.001 seed 2: epoch   6, val 0.0388, test 0.0422, r 0.659, primary gain +1.07 pts (5s)
+  C-subject      lr 0.0003 seed 0: epoch   2, val 0.0411, test 0.0390, r 0.681, primary gain +0.98 pts (5s)
+  C-subject      lr 0.0003 seed 1: epoch   7, val 0.0440, test 0.0397, r 0.676, primary gain +0.76 pts (5s)
+  C-subject      lr 0.0003 seed 2: epoch   8, val 0.0379, test 0.0370, r 0.695, primary gain +1.08 pts (6s)
+  C-subject      lr 0.0001 seed 0: epoch   5, val 0.0404, test 0.0400, r 0.674, primary gain +1.50 pts (5s)
+  C-subject      lr 0.0001 seed 1: epoch   6, val 0.0432, test 0.0384, r 0.692, primary gain +1.12 pts (5s)
+  C-subject      lr 0.0001 seed 2: epoch  12, val 0.0379, test 0.0386, r 0.688, primary gain +0.96 pts (6s)
+  C-readability  lr 0.001 seed 0: epoch   2, val 0.0412, test 0.0390, r 0.683, primary gain +1.43 pts (4s)
+  C-readability  lr 0.001 seed 1: epoch   5, val 0.0450, test 0.0380, r 0.690, primary gain +1.03 pts (5s)
+  C-readability  lr 0.001 seed 2: epoch   5, val 0.0400, test 0.0399, r 0.679, primary gain +1.10 pts (5s)
+  C-readability  lr 0.0003 seed 0: epoch   2, val 0.0406, test 0.0390, r 0.682, primary gain +1.00 pts (5s)
+  C-readability  lr 0.0003 seed 1: epoch   3, val 0.0447, test 0.0368, r 0.698, primary gain +1.71 pts (5s)
+  C-readability  lr 0.0003 seed 2: epoch   5, val 0.0391, test 0.0406, r 0.665, primary gain +1.27 pts (5s)
+  C-readability  lr 0.0001 seed 0: epoch   5, val 0.0404, test 0.0379, r 0.688, primary gain +1.51 pts (5s)
+  C-readability  lr 0.0001 seed 1: epoch   9, val 0.0435, test 0.0375, r 0.694, primary gain +1.64 pts (6s)
+  C-readability  lr 0.0001 seed 2: epoch  14, val 0.0381, test 0.0376, r 0.694, primary gain +0.99 pts (6s)
+  C-length       lr 0.001 seed 0: epoch   5, val 0.0424, test 0.0389, r 0.683, primary gain +1.26 pts (5s)
+  C-length       lr 0.001 seed 1: epoch   3, val 0.0443, test 0.0399, r 0.673, primary gain +1.12 pts (4s)
+  C-length       lr 0.001 seed 2: epoch   5, val 0.0400, test 0.0400, r 0.679, primary gain +1.12 pts (5s)
+  C-length       lr 0.0003 seed 0: epoch   2, val 0.0408, test 0.0411, r 0.667, primary gain +0.97 pts (4s)
+  C-length       lr 0.0003 seed 1: epoch   3, val 0.0442, test 0.0380, r 0.686, primary gain +1.14 pts (4s)
+  C-length       lr 0.0003 seed 2: epoch   5, val 0.0386, test 0.0370, r 0.700, primary gain +1.23 pts (5s)
+  C-length       lr 0.0001 seed 0: epoch   5, val 0.0409, test 0.0393, r 0.682, primary gain +1.33 pts (5s)
+  C-length       lr 0.0001 seed 1: epoch  14, val 0.0439, test 0.0384, r 0.692, primary gain +1.29 pts (6s)
+  C-length       lr 0.0001 seed 2: epoch  10, val 0.0379, test 0.0378, r 0.690, primary gain +1.11 pts (6s)
+  D              lr 0.001 seed 0: epoch  27, val 0.0568, test 0.0485, r 0.584, primary gain +0.97 pts (4s)
+  D              lr 0.001 seed 1: epoch  14, val 0.0580, test 0.0493, r 0.573, primary gain +1.14 pts (3s)
+  D              lr 0.001 seed 2: epoch  19, val 0.0599, test 0.0486, r 0.581, primary gain +1.08 pts (4s)
+  D              lr 0.0003 seed 0: epoch  86, val 0.0568, test 0.0483, r 0.585, primary gain +1.16 pts (9s)
+  D              lr 0.0003 seed 1: epoch  40, val 0.0580, test 0.0484, r 0.582, primary gain +1.09 pts (5s)
+  D              lr 0.0003 seed 2: epoch  49, val 0.0602, test 0.0484, r 0.584, primary gain +1.13 pts (6s)
+  D              lr 0.0001 seed 0: epoch 122, val 0.0572, test 0.0482, r 0.586, primary gain +1.17 pts (12s)
+  D              lr 0.0001 seed 1: epoch 116, val 0.0580, test 0.0483, r 0.582, primary gain +1.22 pts (11s)
+  D              lr 0.0001 seed 2: epoch 128, val 0.0603, test 0.0482, r 0.585, primary gain +1.15 pts (12s)
+
+Feature ablation, MATH-500: features data_bg_7b/math500_results, train labels data_bg_7b_s4/math500_results, test labels data_bg_7b/math500_results, metadata data_bg_7b/math500_results
+6000 training questions (5400 fit + 600 validation), 500 test questions; seeds [0, 1, 2]; learning rates [0.001, 0.0003, 0.0001], one per variant chosen by mean validation MSE
+Gains: exact-knapsack allocation on the predicted curves minus uniform, on the true test labels, in points; primary = mean over B = 256, 384, 512, 768, 1024, 1536
+
+Test labels:  B128: uniform 79.3, oracle 87.4  B256: uniform 79.7, oracle 91.0  B384: uniform 80.9, oracle 92.4  B512: uniform 82.2, oracle 93.0
+              B768: uniform 84.2, oracle 93.2  B1024: uniform 85.6, oracle 93.2  B1536: uniform 87.2, oracle 93.2  B2048: uniform 87.1, oracle 93.2
+
+variant        input     lr epoch         val MSE        test MSE mean r    B128   B256   B384   B512   B768  B1024  B1536  B2048    primary gain
+A               3584 0.0001    68 0.0418+-0.0029 0.0392+-0.0004  0.681   +0.07  +1.65  +1.72  +1.26  +0.67  +0.68  +0.76  +1.53   +1.12+-0.24
+B               3584 0.0001    11 0.0406+-0.0026 0.0382+-0.0017  0.683   +0.04  +1.31  +1.71  +1.49  +0.85  +0.74  +0.77  +1.67   +1.15+-0.46
+C               3596 0.0001     9 0.0405+-0.0028 0.0374+-0.0013  0.697   -0.24  +1.66  +1.65  +1.67  +0.93  +0.76  +1.02  +1.54   +1.28+-0.15
+C-level         3595 0.0001    10 0.0412+-0.0028 0.0386+-0.0007  0.686   +0.06  +1.69  +1.91  +1.59  +0.95  +0.66  +0.70  +1.57   +1.25+-0.19
+C-subject       3589 0.0001     8 0.0405+-0.0027 0.0390+-0.0009  0.685   +0.39  +1.66  +1.89  +1.65  +0.71  +0.30  +0.95  +1.46   +1.19+-0.28
+C-readability   3593 0.0001     9 0.0407+-0.0027 0.0377+-0.0002  0.692   -0.06  +1.68  +1.82  +1.73  +1.25  +0.77  +1.02  +1.59   +1.38+-0.34
+C-length        3595 0.0001    10 0.0409+-0.0030 0.0385+-0.0008  0.688   +0.20  +1.68  +1.80  +1.56  +0.87  +0.75  +0.79  +1.62   +1.24+-0.12
+D                 12  0.001    20 0.0582+-0.0015 0.0488+-0.0004  0.580   -0.28  +1.51  +1.60  +1.40  +0.84  +0.47  +0.57  +1.76   +1.06+-0.09
+(mean+-sd over the seeds at the chosen learning rate)
+
+Contrasts (primary gain difference, points; 95% paired bootstrap interval over test questions; seeds with the same sign; test MSE difference)
+               B - A               +0.02 [-0.36, +0.41]  2/3 seeds  test MSE -0.0010  no clear difference  (z-scoring the hidden state)
+               C - B               +0.14 [-0.13, +0.41]  1/3 seeds  test MSE -0.0008  no clear difference  (adding all metadata)
+               C - A               +0.16 [-0.16, +0.49]  3/3 seeds  test MSE -0.0018  no clear difference  (both)
+               D - A               -0.06 [-0.68, +0.57]  2/3 seeds  test MSE +0.0096  no clear difference  (metadata alone vs hidden state alone)
+               C - C-level         +0.03 [-0.29, +0.36]  2/3 seeds  test MSE -0.0012  no clear difference  (level given the other metadata)
+               C - C-subject       +0.09 [-0.22, +0.39]  2/3 seeds  test MSE -0.0016  no clear difference  (subject given the other metadata)
+               C - C-readability   -0.10 [-0.37, +0.17]  2/3 seeds  test MSE -0.0003  no clear difference  (readability given the other metadata)
+               C - C-length        +0.04 [-0.30, +0.39]  2/3 seeds  test MSE -0.0011  no clear difference  (length given the other metadata)
+
+72 runs in 9 min; per-run rows in results/feature_ablation/r1_7b_math500_runs.csv

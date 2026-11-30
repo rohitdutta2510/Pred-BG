@@ -1,0 +1,28 @@
+{
+  "settings": {
+    "dataset": "math500",
+    "split": "test",
+    "budget": null,
+    "allocation_csv": "results/math500_test_allocation_bg_7b_s4_raw_meta.csv",
+    "column": "tokens_exact_B1536",
+    "limit": null,
+    "num_samples": 4,
+    "model": "senfu/DeepSeek-R1-Distill-Qwen-7B-BG",
+    "tokenizer": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+    "prompt_suffix": "\n\nPlease reason step by step, and put your final answer within \\boxed{}.",
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "answer_tokens": 4096,
+    "seed": 0
+  },
+  "complete": true,
+  "summary": {
+    "questions": 500,
+    "accuracy": 0.879,
+    "accuracy_se": 0.011916459373824762,
+    "mean_budget": 1536.0,
+    "mean_thinking_tokens": 1386.564,
+    "mean_output_tokens": 2235.2108,
+    "capped_rate": 0.0725
+  }
+}

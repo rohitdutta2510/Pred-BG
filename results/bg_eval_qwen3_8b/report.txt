@@ -1,3 +1,44 @@
+2 groups of runs with different generation settings; each is reported on its own
+
+=== senfu/Qwen3-8B-BG: gsm8k test, 4 samples per question, T=0.6, top_p=0.95, max_tokens = budget + 4096 ===
+
+run                                      kind      avg budget questions        accuracy thinking  output  capped
+gsm8k_test_uniform_B128                  uniform        128.0      1319  0.924 +- 0.006      166     460    0.1%
+gsm8k_test_bg_qwen3_8b_s4_exact_B128     allocated      128.0      1319  0.931 +- 0.006      162     464    0.1%
+gsm8k_test_uniform_B256                  uniform        256.0      1319  0.932 +- 0.006      289     575    0.0%
+gsm8k_test_bg_qwen3_8b_s4_exact_B256     allocated      256.0      1319  0.930 +- 0.006      283     583    0.0%
+gsm8k_test_uniform_B384                  uniform        384.0      1319  0.927 +- 0.006      412     713    0.0%
+gsm8k_test_bg_qwen3_8b_s4_exact_B384     allocated      384.0      1319  0.935 +- 0.006      398     697    0.0%
+gsm8k_test_uniform_B512                  uniform        512.0      1319  0.932 +- 0.006      534     847    0.1%
+gsm8k_test_bg_qwen3_8b_s4_exact_B512     allocated      512.0      1319  0.937 +- 0.006      510     816    0.0%
+gsm8k_test_uniform_B768                  uniform        768.0      1319  0.936 +- 0.006      745    1068    0.0%
+gsm8k_test_bg_qwen3_8b_s4_exact_B768     allocated      768.0      1319  0.936 +- 0.006      709    1023    0.1%
+gsm8k_test_uniform_B1024                 uniform       1024.0      1319  0.940 +- 0.006      920    1244    0.1%
+gsm8k_test_bg_qwen3_8b_s4_exact_B1024    allocated     1024.0      1319  0.940 +- 0.006      853    1172    0.0%
+gsm8k_test_uniform_B1536                 uniform       1536.0      1319  0.941 +- 0.006     1177    1505    0.1%
+gsm8k_test_bg_qwen3_8b_s4_exact_B1536    allocated     1535.8      1319  0.945 +- 0.006     1042    1365    0.1%
+gsm8k_test_uniform_B2048                 uniform       2048.0      1319  0.944 +- 0.006     1325    1654    0.0%
+gsm8k_test_uniform_B3072                 uniform       3072.0      1319  0.947 +- 0.005     1464    1793    0.1%
+gsm8k_test_uniform_B4096                 uniform       4096.0      1319  0.946 +- 0.006     1532    1860    0.1%
+
+Allocated vs uniform at the same average budget (paired on questions):
+  run                                      budget questions     accuracy diff  output-token diff
+  gsm8k_test_bg_qwen3_8b_s4_exact_B128        128      1319   +0.007 +- 0.003                 +4
+  gsm8k_test_bg_qwen3_8b_s4_exact_B256        256      1319   -0.002 +- 0.003                 +8
+  gsm8k_test_bg_qwen3_8b_s4_exact_B384        384      1319   +0.008 +- 0.003                -16
+  gsm8k_test_bg_qwen3_8b_s4_exact_B512        512      1319   +0.005 +- 0.003                -31
+  gsm8k_test_bg_qwen3_8b_s4_exact_B768        768      1319   +0.000 +- 0.003                -45
+  gsm8k_test_bg_qwen3_8b_s4_exact_B1024      1024      1319   -0.000 +- 0.003                -71
+  gsm8k_test_bg_qwen3_8b_s4_exact_B1536      1536      1319   +0.004 +- 0.003               -141
+
+Cheapest uniform run at least as accurate as each allocated run:
+  gsm8k_test_bg_qwen3_8b_s4_exact_B128: accuracy 0.931 with 464 output tokens; gsm8k_test_uniform_B256 reaches 0.932 with 575 (-19% tokens for allocation)
+  gsm8k_test_bg_qwen3_8b_s4_exact_B256: accuracy 0.930 with 583 output tokens; gsm8k_test_uniform_B256 reaches 0.932 with 575 (+1% tokens for allocation)
+  gsm8k_test_bg_qwen3_8b_s4_exact_B384: accuracy 0.935 with 697 output tokens; gsm8k_test_uniform_B768 reaches 0.936 with 1068 (-35% tokens for allocation)
+  gsm8k_test_bg_qwen3_8b_s4_exact_B512: accuracy 0.937 with 816 output tokens; gsm8k_test_uniform_B1024 reaches 0.940 with 1244 (-34% tokens for allocation)
+  gsm8k_test_bg_qwen3_8b_s4_exact_B768: accuracy 0.936 with 1023 output tokens; gsm8k_test_uniform_B1024 reaches 0.940 with 1244 (-18% tokens for allocation)
+  gsm8k_test_bg_qwen3_8b_s4_exact_B1024: accuracy 0.940 with 1172 output tokens; gsm8k_test_uniform_B1024 reaches 0.940 with 1244 (-6% tokens for allocation)
+  gsm8k_test_bg_qwen3_8b_s4_exact_B1536: accuracy 0.945 with 1365 output tokens; gsm8k_test_uniform_B3072 reaches 0.947 with 1793 (-24% tokens for allocation)
 
 === senfu/Qwen3-8B-BG: math500 test, 4 samples per question, T=0.6, top_p=0.95, max_tokens = budget + 4096 ===
 

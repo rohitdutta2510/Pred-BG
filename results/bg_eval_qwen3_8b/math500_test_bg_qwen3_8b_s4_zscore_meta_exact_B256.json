@@ -1,0 +1,28 @@
+{
+  "settings": {
+    "dataset": "math500",
+    "split": "test",
+    "budget": null,
+    "allocation_csv": "results/math500_test_allocation_bg_qwen3_8b_s4_zscore_meta.csv",
+    "column": "tokens_exact_B256",
+    "limit": null,
+    "num_samples": 4,
+    "model": "senfu/Qwen3-8B-BG",
+    "tokenizer": "Qwen/Qwen3-8B",
+    "prompt_suffix": "\n\nPlease reason step by step, and put your final answer within \\boxed{}.",
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "answer_tokens": 4096,
+    "seed": 0
+  },
+  "complete": true,
+  "summary": {
+    "questions": 500,
+    "accuracy": 0.858,
+    "accuracy_se": 0.01258924056311229,
+    "mean_budget": 256.0,
+    "mean_thinking_tokens": 292.3326,
+    "mean_output_tokens": 1174.5571999999997,
+    "capped_rate": 0.036
+  }
+}

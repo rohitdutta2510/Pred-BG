@@ -50,20 +50,25 @@ def parse_args():
     p.add_argument("--model", default=None, help="Only runs of this model (needed if the folder mixes models)")
     p.add_argument("--out", required=True, help="Output path without extension; writes .png, .pdf and .csv")
     p.add_argument("--title", default=None, help="Figure title (default: model and dataset)")
+    p.add_argument("--exclude", default=None,
+                   help="Skip runs whose name matches this regex, e.g. '_zscore' for the feature-ablation runs, "
+                        "which use the same allocation column (tokens_exact_B*) as the original allocation")
     return p.parse_args()
 
 
 def series_label(method):
     if method == "uniform":
-        return "Uniform budget"
+        return "BudgetGuidance"
     kind = method[len("tokens_"):] if method.startswith("tokens_") else method
-    return {"exact": "Allocated (MLP + exact knapsack)", "greedy": "Allocated (MLP + greedy)"}.get(
+    return {"exact": "Predictive Scheduling + BudgetGuidance", "greedy": "Allocated (MLP + greedy)"}.get(
         kind, f"Allocated ({kind})")
 
 
-def load_runs(eval_dir, dataset, model):
+def load_runs(eval_dir, dataset, model, exclude=None):
     runs, skipped = [], []
     for path in sorted(glob.glob(os.path.join(eval_dir, "*.json"))):
+        if exclude and re.search(exclude, os.path.basename(path)[:-len(".json")]):
+            continue
         with open(path) as f:
             d = json.load(f)
         if "settings" not in d or "summary" not in d:
@@ -140,7 +145,7 @@ def percent_label(ax, v):
 
 def main():
     args = parse_args()
-    runs, skipped = load_runs(args.eval_dir, args.dataset, args.model)
+    runs, skipped = load_runs(args.eval_dir, args.dataset, args.model, args.exclude)
     for s in skipped:
         print(f"skipped {s}")
     if not runs:
@@ -157,7 +162,8 @@ def main():
         by_method.setdefault(r["method"], {})
         if r["target"] in by_method[r["method"]]:
             other = by_method[r["method"]][r["target"]]["name"]
-            raise SystemExit(f"Two {r['method']} runs at budget {r['target']}: {other} and {r['name']}")
+            raise SystemExit(f"Two {r['method']} runs at budget {r['target']}: {other} and {r['name']} "
+                             f"(leave one series out with --exclude)")
         by_method[r["method"]][r["target"]] = r
     methods = (["uniform"] if "uniform" in by_method else []) + sorted(m for m in by_method if m != "uniform")
     if len(methods) > len(SERIES_COLORS):

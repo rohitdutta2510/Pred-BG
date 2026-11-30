@@ -6,3 +6,5 @@ __pycache__/
 logs/
 verification
 *.pyc
+# Saved model responses (bg_generate.py --save-responses, 6.3 GB, files up to 228 MB): back up separately
+results/**/*.jsonl

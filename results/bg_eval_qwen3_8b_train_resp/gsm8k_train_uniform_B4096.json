@@ -1,0 +1,28 @@
+{
+  "settings": {
+    "dataset": "gsm8k",
+    "split": "train",
+    "budget": 4096,
+    "allocation_csv": null,
+    "column": null,
+    "limit": 6000,
+    "num_samples": 4,
+    "model": "senfu/Qwen3-8B-BG",
+    "tokenizer": "Qwen/Qwen3-8B",
+    "prompt_suffix": "\n\nPlease reason step by step, and put your final answer within \\boxed{}.",
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "answer_tokens": 4096,
+    "seed": 0
+  },
+  "complete": true,
+  "summary": {
+    "questions": 6000,
+    "accuracy": 0.9554166666666667,
+    "accuracy_se": 0.002386932847260017,
+    "mean_budget": 4096.0,
+    "mean_thinking_tokens": 1457.3659666666665,
+    "mean_output_tokens": 1780.1380333333332,
+    "capped_rate": 0.001
+  }
+}

@@ -1,0 +1,36 @@
+series,label,budget,mean_budget,accuracy,accuracy_se,mean_thinking_tokens,mean_output_tokens,capped_rate,questions,run
+uniform,BudgetGuidance,128,128.0,0.853,0.01311968949727889,167.3686,1081.7452000000003,0.0395,500,math500_test_uniform_B128
+uniform,BudgetGuidance,256,256.0,0.8555,0.01297405689461123,295.70259999999996,1273.8036000000002,0.0525,500,math500_test_uniform_B256
+uniform,BudgetGuidance,384,384.0,0.8575,0.012706707710563083,421.828,1365.2456000000002,0.05,500,math500_test_uniform_B384
+uniform,BudgetGuidance,512,512.0,0.8625,0.012718530655861477,546.0283999999999,1541.7451999999998,0.0605,500,math500_test_uniform_B512
+uniform,BudgetGuidance,768,768.0,0.864,0.012780245276937266,798.781,1725.2677999999999,0.0475,500,math500_test_uniform_B768
+uniform,BudgetGuidance,1024,1024.0,0.866,0.012685023438657043,1049.1276,1961.4214,0.0485,500,math500_test_uniform_B1024
+uniform,BudgetGuidance,1536,1536.0,0.8945,0.011500174260246321,1506.6678,2353.5102,0.036,500,math500_test_uniform_B1536
+A,Predictive Scheduling + BudgetGuidance,128,128.0,0.8515,0.012902653095926732,166.54,1097.462,0.0425,500,math500_test_bg_qwen3_8b_s4_exact_B128
+A,Predictive Scheduling + BudgetGuidance,256,256.0,0.8685,0.012266475975834764,291.09680000000003,1194.7736,0.0365,500,math500_test_bg_qwen3_8b_s4_exact_B256
+A,Predictive Scheduling + BudgetGuidance,384,384.0,0.867,0.012507392603555663,417.1144,1258.1083999999998,0.0215,500,math500_test_bg_qwen3_8b_s4_exact_B384
+A,Predictive Scheduling + BudgetGuidance,512,512.0,0.8655,0.012180567821942039,527.1638,1363.5877999999998,0.0235,500,math500_test_bg_qwen3_8b_s4_exact_B512
+A,Predictive Scheduling + BudgetGuidance,768,768.0,0.8885,0.011275627679163508,767.7246000000001,1559.279,0.0165,500,math500_test_bg_qwen3_8b_s4_exact_B768
+A,Predictive Scheduling + BudgetGuidance,1024,1024.0,0.895,0.011054157081277391,1004.5598,1780.2433999999998,0.015,500,math500_test_bg_qwen3_8b_s4_exact_B1024
+A,Predictive Scheduling + BudgetGuidance,1536,1535.744,0.9075,0.010787503904099499,1422.4146,2159.5142,0.015,500,math500_test_bg_qwen3_8b_s4_exact_B1536
+B,Predictive Scheduling (Normalized HS) + BudgetGuidance,128,128.0,0.857,0.012959084680312226,159.9888,1079.0918000000001,0.0395,500,math500_test_bg_qwen3_8b_s4_zscore_exact_B128
+B,Predictive Scheduling (Normalized HS) + BudgetGuidance,256,256.0,0.8715,0.01230969362389773,291.7878,1167.8518000000001,0.034,500,math500_test_bg_qwen3_8b_s4_zscore_exact_B256
+B,Predictive Scheduling (Normalized HS) + BudgetGuidance,384,384.0,0.8805,0.011894218969305197,419.0528,1274.1792,0.027,500,math500_test_bg_qwen3_8b_s4_zscore_exact_B384
+B,Predictive Scheduling (Normalized HS) + BudgetGuidance,512,512.0,0.879,0.012021107021737061,542.0834,1367.7890000000002,0.027,500,math500_test_bg_qwen3_8b_s4_zscore_exact_B512
+B,Predictive Scheduling (Normalized HS) + BudgetGuidance,768,768.0,0.88,0.011936706829770083,786.6018,1575.1402,0.022,500,math500_test_bg_qwen3_8b_s4_zscore_exact_B768
+B,Predictive Scheduling (Normalized HS) + BudgetGuidance,1024,1024.0,0.8925,0.011197690679470754,1026.4132,1796.5212,0.0175,500,math500_test_bg_qwen3_8b_s4_zscore_exact_B1024
+B,Predictive Scheduling (Normalized HS) + BudgetGuidance,1536,1536.0,0.9155,0.010231268626882535,1441.175,2192.7934,0.015,500,math500_test_bg_qwen3_8b_s4_zscore_exact_B1536
+C,Predictive Scheduling (Normalized HS) + Metadata + BudgetGuidance,128,128.0,0.8565,0.01309229989853832,161.3942,1070.4212000000002,0.039,500,math500_test_bg_qwen3_8b_s4_zscore_meta_exact_B128
+C,Predictive Scheduling (Normalized HS) + Metadata + BudgetGuidance,256,256.0,0.858,0.01258924056311229,292.3326,1174.5571999999997,0.036,500,math500_test_bg_qwen3_8b_s4_zscore_meta_exact_B256
+C,Predictive Scheduling (Normalized HS) + Metadata + BudgetGuidance,384,384.0,0.8705,0.012227367543100524,418.49359999999996,1282.2767999999999,0.028,500,math500_test_bg_qwen3_8b_s4_zscore_meta_exact_B384
+C,Predictive Scheduling (Normalized HS) + Metadata + BudgetGuidance,512,512.0,0.8715,0.012591369471600009,538.2732,1395.034,0.0305,500,math500_test_bg_qwen3_8b_s4_zscore_meta_exact_B512
+C,Predictive Scheduling (Normalized HS) + Metadata + BudgetGuidance,768,768.0,0.889,0.011318755605494528,786.051,1576.3196,0.0195,500,math500_test_bg_qwen3_8b_s4_zscore_meta_exact_B768
+C,Predictive Scheduling (Normalized HS) + Metadata + BudgetGuidance,1024,1024.0,0.892,0.011199234156467251,1021.6089999999999,1792.5866,0.0185,500,math500_test_bg_qwen3_8b_s4_zscore_meta_exact_B1024
+C,Predictive Scheduling (Normalized HS) + Metadata + BudgetGuidance,1536,1536.0,0.911,0.010410319375456162,1467.1756,2219.1256000000003,0.016,500,math500_test_bg_qwen3_8b_s4_zscore_meta_exact_B1536
+E,Predictive Scheduling + Metadata + BudgetGuidance,128,128.0,0.85,0.013147079195880944,151.1424,1049.267,0.0315,500,math500_test_bg_qwen3_8b_s4_raw_meta_exact_B128
+E,Predictive Scheduling + Metadata + BudgetGuidance,256,256.0,0.8635,0.012680974498375783,276.1182,1150.0478,0.026,500,math500_test_bg_qwen3_8b_s4_raw_meta_exact_B256
+E,Predictive Scheduling + Metadata + BudgetGuidance,384,384.0,0.873,0.011811902559882905,407.04380000000003,1269.962,0.026,500,math500_test_bg_qwen3_8b_s4_raw_meta_exact_B384
+E,Predictive Scheduling + Metadata + BudgetGuidance,512,512.0,0.8715,0.012063023379987799,528.0282000000001,1344.9418,0.0195,500,math500_test_bg_qwen3_8b_s4_raw_meta_exact_B512
+E,Predictive Scheduling + Metadata + BudgetGuidance,768,768.0,0.8805,0.011638746532238058,774.8206000000001,1550.3944000000001,0.0175,500,math500_test_bg_qwen3_8b_s4_raw_meta_exact_B768
+E,Predictive Scheduling + Metadata + BudgetGuidance,1024,1024.0,0.8955,0.01134314037942468,1009.5448,1757.4566,0.011,500,math500_test_bg_qwen3_8b_s4_raw_meta_exact_B1024
+E,Predictive Scheduling + Metadata + BudgetGuidance,1536,1536.0,0.905,0.010567561056998288,1446.6634,2176.5667999999996,0.013,500,math500_test_bg_qwen3_8b_s4_raw_meta_exact_B1536

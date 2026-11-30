@@ -15,6 +15,9 @@ label is the fraction of the question's samples (bg_generate.py labels) answered
 i.e. its probability of a correct answer. Labels are measured at the budgets in bg_label_settings.json (64, 128, 256,
 512, 768, 1024, 1536, 2048, 3072, 4096; the markers) and linearly interpolated in between.
 
+The MLP input is rebuilt from the checkpoint's config["features"] as in bg_allocate.py (metadata from --meta-dir,
+default --x-dir); checkpoints without it get the raw hidden state.
+
 The allocators are copies of exact_allocation and greedy_allocation in bg_allocate.py (originally
 reasoning-scheduling's utils/eval_allocation.py and utils/predict_math500.py); the MLP class is mlp.MLP, as in
 bg_train.py.
@@ -54,6 +57,129 @@ from mlp import MLP  # noqa: E402  (the predictor class bg_train.py saves)
 
 DATASET_NAMES = {"math500": "MATH-500", "gsm8k": "GSM8K"}
 
+# ---- MLP input features. Identical copies in bg_train.py, bg_allocate.py, bg_plot_labels.py and
+# bg_feature_ablation.py. The hidden state is used raw (as before), z-scored per dimension, or left out ("off");
+# metadata groups (bg_meta.py's {dataset}_M_{split}.csv) are appended after it, normalized (meta_norm "zscore", the
+# default: filled, clipped, z-scored, length as log tokens) or as absolute values (meta_norm "raw": only unknown values
+# filled, length as a token count). All statistics come from the training questions and are stored in the
+# checkpoint's config["features"], so the same input is rebuilt later.
+META_GROUPS = {
+    "level": ["level"],
+    "subject": ["subject=" + s for s in ("Algebra", "Counting & Probability", "Geometry", "Intermediate Algebra",
+                                         "Number Theory", "Prealgebra", "Precalculus")],
+    "readability": ["flesch_reading_ease", "grade_level", "dale_chall"],
+    "length": ["log_prompt_tokens"],
+}
+CLIPPED = ("flesch_reading_ease", "grade_level", "dale_chall")  # heavy tails: clipped at the training 1st/99th pct
+# Columns that replace their normalized counterparts in raw metadata: the prompt length as a token count, not its log
+RAW_COLUMNS = {"log_prompt_tokens": "prompt_tokens"}
+
+
+def parse_meta(spec):
+    groups = list(META_GROUPS) if spec == "all" else [g for g in spec.split(",") if g]
+    bad = [g for g in groups if g not in META_GROUPS]
+    if bad:
+        raise ValueError(f"Unknown metadata groups {bad}; choose from {list(META_GROUPS)} or 'all'")
+    return groups
+
+
+def load_meta(meta_dir, dataset, split, question_ids):
+    path = os.path.join(meta_dir, f"{dataset}_M_{split}.csv")
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"No {path}: run bg/bg_meta.py (bg env) for this feature folder")
+    m = pd.read_csv(path).set_index("question_id")
+    missing = [q for q in question_ids if q not in m.index]
+    if missing:
+        raise ValueError(f"{path} has no row for {len(missing)} questions, e.g. {missing[:3]}")
+    return m.loc[list(question_ids)]
+
+
+def meta_columns(m, groups, raw=False):
+    """Metadata matrix (NaN where unknown; before filling, clipping and scaling) and its column names. raw: the
+    columns of absolute-value metadata (meta_norm "raw"), with RAW_COLUMNS in place of their normalized ones."""
+    cols, names = [], []
+    for g in groups:
+        if g == "subject":
+            unknown = sorted(set(m["subject"]) - {n.split("=", 1)[1] for n in META_GROUPS["subject"]})
+            if unknown:
+                raise ValueError(f"Unknown subjects {unknown}")
+        for name in META_GROUPS[g]:
+            if raw:
+                name = RAW_COLUMNS.get(name, name)
+            if name.startswith("subject="):
+                v = (m["subject"] == name.split("=", 1)[1]).astype(float)
+            elif name == "log_prompt_tokens":
+                v = np.log(m["prompt_tokens"].astype(float))
+            else:
+                v = m[name].astype(float)
+            cols.append(np.asarray(v, dtype=float))
+            names.append(name)
+    return (np.stack(cols, axis=1) if cols else np.zeros((len(m), 0))), names
+
+
+def fit_features(X, M, names, hidden, meta_norm="zscore"):
+    """Normalization spec from the training questions only (X: hidden states, M: meta_columns of the same rows, made
+    with raw=True for meta_norm "raw")."""
+    if hidden not in ("raw", "zscore", "off"):
+        raise ValueError(f"hidden must be raw, zscore or off, not {hidden!r}")
+    if meta_norm not in ("zscore", "raw"):
+        raise ValueError(f"meta_norm must be zscore or raw, not {meta_norm!r}")
+    if hidden == "off" and not names:
+        raise ValueError("No input left: the hidden state is off and no metadata is used")
+    groups = [g for g in META_GROUPS if any(n in names or RAW_COLUMNS.get(n) in names for n in META_GROUPS[g])]
+    spec = {"hidden": hidden, "meta": groups, "meta_columns": list(names), "meta_stats": []}
+    if meta_norm == "raw":
+        spec["meta_norm"] = "raw"  # no key = "zscore", as in every checkpoint made before raw metadata existed
+    if hidden == "zscore":
+        spec["hidden_mean"] = X.mean(0).astype(float).tolist()
+        spec["hidden_std"] = np.maximum(X.std(0), 1e-6).astype(float).tolist()
+    for j, name in enumerate(names):
+        if name.startswith("subject="):  # one-hot, kept as 0/1
+            spec["meta_stats"].append({"fill": 0.0, "lo": None, "hi": None, "mean": 0.0, "std": 1.0})
+            continue
+        v = M[:, j]
+        fill = float(np.nanmedian(v))  # e.g. the MATH level "?"
+        if meta_norm == "raw":  # absolute values: only the unknown ones are filled
+            spec["meta_stats"].append({"fill": fill, "lo": None, "hi": None, "mean": 0.0, "std": 1.0})
+            continue
+        v = np.where(np.isnan(v), fill, v)
+        lo, hi = (float(np.percentile(v, 1)), float(np.percentile(v, 99))) if name in CLIPPED else (None, None)
+        if lo is not None:
+            v = np.clip(v, lo, hi)
+        spec["meta_stats"].append({"fill": fill, "lo": lo, "hi": hi, "mean": float(v.mean()),
+                                   "std": float(max(v.std(), 1e-6))})
+    return spec
+
+
+def apply_features(X, M, spec):
+    """MLP input [hidden state (raw, z-scored or left out), metadata (normalized, or absolute values)], float32."""
+    parts = []
+    if spec["hidden"] == "raw":
+        parts.append(X)
+    elif spec["hidden"] == "zscore":
+        parts.append((X - np.asarray(spec["hidden_mean"], dtype=np.float32))
+                     / np.asarray(spec["hidden_std"], dtype=np.float32))
+    for j, st in enumerate(spec["meta_stats"]):
+        v = np.where(np.isnan(M[:, j]), st["fill"], M[:, j])
+        if st["lo"] is not None:
+            v = np.clip(v, st["lo"], st["hi"])
+        parts.append(((v - st["mean"]) / st["std"]).astype(np.float32)[:, None])
+    return parts[0] if len(parts) == 1 else np.concatenate(parts, axis=1).astype(np.float32)
+
+
+def features_for(X, spec, meta_dir, dataset, split, question_ids):
+    """Rebuild a checkpoint's MLP input for these questions (spec None = old checkpoint: raw hidden state)."""
+    if spec is None:
+        return X
+    M = np.zeros((len(X), 0))
+    if spec["meta"]:
+        M, names = meta_columns(load_meta(meta_dir, dataset, split, question_ids), spec["meta"],
+                                raw=spec.get("meta_norm") == "raw")
+        if names != spec["meta_columns"]:
+            raise ValueError(f"Metadata columns {names} differ from the checkpoint's {spec['meta_columns']}")
+    return apply_features(X, M, spec)
+# ---- end of MLP input features
+
 # Light-mode reference palette (same as bg_plot.py): categorical slots in fixed order, uniform slot 1 and the MLP
 # allocation slot 2 in both plots; chart surface, ink, gridline and axis colors
 SERIES_COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]
@@ -72,6 +198,8 @@ def parse_args():
     p.add_argument("--x-dir", required=True, help="Folder with {dataset}_X_{split}_*.csv (bg_features.py)")
     p.add_argument("--y-dir", required=True, help="Folder with {dataset}_Y_{split}_*.csv (bg_generate.py labels)")
     p.add_argument("--mlp-path", required=True, help="bg_train.py checkpoint")
+    p.add_argument("--meta-dir", default=None, help="Folder with bg_meta.py's {dataset}_M_{split}.csv, for "
+                                                    "checkpoints trained with --meta (default: --x-dir)")
     p.add_argument("--split", default="test", choices=["train", "test"])
     p.add_argument("--batch-size", type=int, default=64, help="Questions sharing one budget pool (as in the allocation)")
     p.add_argument("--budgets", default=None, help="Comma-separated average budgets (multiples of W); default W..S")
@@ -103,9 +231,10 @@ def load_split(x_dir, y_dir, dataset, split):
     return d, X, Y, json.loads(d.budgets.iloc[0])
 
 
-def predict(mlp_path, X):
+def predict(mlp_path, X, dataset, split, question_ids, meta_dir):
     ckpt = torch.load(mlp_path, map_location="cpu", weights_only=False)
     cfg = ckpt["config"]
+    X = features_for(X, cfg.get("features"), meta_dir, dataset, split, question_ids)
     if X.shape[1] != cfg["input_dim"]:
         raise SystemExit(f"Features have {X.shape[1]} dims but the MLP expects {cfg['input_dim']}: features and MLP "
                          f"must come from the same LLM")
@@ -255,7 +384,7 @@ def place_label(fig, ax, text, x, y_lo, y_hi, lines):
 def main():
     args = parse_args()
     d, X, Y, measured = load_split(args.x_dir, args.y_dir, args.dataset, args.split)
-    P, cfg = predict(args.mlp_path, X)
+    P, cfg = predict(args.mlp_path, X, args.dataset, args.split, d.question_id.tolist(), args.meta_dir or args.x_dir)
     n, K = Y.shape
     if P.shape[1] != K:
         raise SystemExit(f"MLP predicts {P.shape[1]} points but the labels have {K}")

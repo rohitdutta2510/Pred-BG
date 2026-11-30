@@ -27,19 +27,21 @@ Pred-BG/
   data_bg_qwen3_8b_s4/   Qwen3-8B: 4-sample train labels
   data_bg_32b/           R1-Distill-Qwen-32B: features, 4-sample test and train labels (one folder)
   models/                MLP checkpoints, models/mlp_{dataset}_bg_{model}_s4.pt
-  results/               allocation CSVs, eval runs (bg_eval = 7B, bg_eval_qwen3_8b, bg_eval_32b), plots/
+  results/               allocation CSVs, eval runs (bg_eval = 7B, bg_eval_qwen3_8b, bg_eval_32b), plots/,
+                         feature_ablation/ (MLP input variants compared on the labels)
   logs/                  logs of every label / train / allocation / eval run
   reference/             BudgetGuidance's own greedy uniform runs (vllm = 7B, vllm_32b = 32B), its Qwen3 GPU check
                          and logs, copied from ~/BudgetGuidance/results; bg_compare.py reads them
   verification/          evidence from building the pipeline: vLLM port checks (vllm_bg_verify), Qwen3 port tests and
-                         pre-change backups (qwen3_port), smoke test, profiling, speed tests, high-budget simulation
+                         pre-change backups (qwen3_port), smoke test, profiling, speed tests, high-budget simulation,
+                         meta_features (tests of the metadata inputs)
   run_scripts/           the run_*.sh files used for the runs so far, copied unchanged. They cd into
                          ~/reasoning-scheduling, so do not rerun them from here; use the commands below
 ```
 
 Each `data_bg_*/{dataset}_results/` holds `{dataset}_X_{split}_{batch}.csv` (features, 100 questions per file),
 `{dataset}_Y_{split}_{batch}.csv` (labels) and `bg_label_settings.json` (the label settings; the folder refuses labels
-made with others).
+made with others), and for the metadata inputs `{dataset}_M_{split}.csv` (`bg_meta.py`).
 
 ## Scripts
 
@@ -48,7 +50,9 @@ made with others).
 | `bg/bg_generate.py labels` | bg | BudgetGuidance at each budget of `--budgets` × `--num-samples` → Y files |
 | `bg/bg_generate.py eval` | bg | BudgetGuidance with a uniform budget or an allocation CSV → accuracy, tokens |
 | `bg/bg_features.py` | bg or pred-sched | last-token hidden state of the BudgetGuidance prompt → X files |
-| `bg/bg_train.py` | pred-sched | MLP on X/Y, epoch picked on held-out train questions → checkpoint |
+| `bg/bg_meta.py` | bg | question metadata (MATH level and subject, readability, prompt tokens) → M files |
+| `bg/bg_train.py` | pred-sched | MLP on X/Y (optionally z-scored hidden state + metadata), epoch picked on held-out train questions → checkpoint |
+| `bg/bg_feature_ablation.py` | pred-sched | MLP input variants × learning rates × seeds, scored on the test labels (no generation) |
 | `bg/bg_allocate.py` | pred-sched | MLP curves → per-question budgets (exact knapsack, batches of 64) → allocation CSV |
 | `bg/bg_report.py` | any | eval runs: accuracy and output tokens, allocated vs uniform |
 | `bg/bg_compare.py` | any | pilot check: labels vs BudgetGuidance's greedy uniform runs in `reference/` |
@@ -111,7 +115,7 @@ Two differences from BudgetGuidance's own runs (`reference/`):
 | R1-7B, MATH-500 | 500 × 8 / 6,000 × 4 | `mlp_math500_bg_7b_s4.pt` | uniform 128–4096, allocated 128–3072 (`results/bg_eval`) |
 | R1-7B, GSM8K | 1,319 × 8 / 6,000 × 4 | `mlp_gsm8k_bg_7b_s4.pt` | uniform 128–4096, allocated 128–3072 (`results/bg_eval`) |
 | Qwen3-8B, MATH-500 | 500 × 8 / 6,000 × 4 | `mlp_math500_bg_qwen3_8b_s4.pt` | uniform 128–4096, allocated 128–2560 (`results/bg_eval_qwen3_8b`) |
-| Qwen3-8B, GSM8K | 1,319 × 8 / 6,000 × 4 (done 2026-11-22) | – | – |
+| Qwen3-8B, GSM8K | 1,319 × 8 / 6,000 × 4 | `mlp_gsm8k_bg_qwen3_8b_s4.pt` (`--lr 1e-4`) | uniform and allocated 128–1536 (`results/bg_eval_qwen3_8b`) |
 | R1-32B, MATH-500 | 500 × 4 / 951 of 2,000 × 4 (features done) | – | – |
 | R1-32B, GSM8K | not started | – | – |
 
@@ -169,6 +173,22 @@ $PS bg/bg_train.py --x-dir data_bg_7b/math500_results --y-dir data_bg_7b_s4/math
 ```
 10% of the training questions pick the epoch; the test split is only reported. Test MSE has a floor of about 0.006
 from sampling noise in the 8-sample test labels.
+
+*Metadata inputs (optional, MATH so far).* `bg_meta.py` writes the raw metadata next to the features; `bg_train.py
+--hidden-features zscore --meta all` (or a subset of `level,subject,readability,length`) z-scores the hidden state and
+appends the metadata: MATH level (1 number), subject (7 one-hot columns), Flesch reading ease, Flesch-Kincaid grade and
+Dale-Chall (clipped at the training 1st/99th percentiles), log prompt tokens. Every statistic comes from the training
+questions and is saved in the checkpoint, so `bg_allocate.py` and `bg_plot_labels.py` rebuild the same input. Compare
+variants first with `bg_feature_ablation.py` (CPU, label preview only):
+```bash
+python bg/bg_meta.py --dataset math500 --x-stem data_bg_7b          # bg env
+$PS bg/bg_feature_ablation.py --dataset math500 --x-dir data_bg_7b/math500_results \
+    --y-dir data_bg_7b_s4/math500_results --test-y-dir data_bg_7b/math500_results --tag r1_7b_math500
+```
+It trains A (hidden state as is), B (z-scored), C (B + all metadata), C minus each group, and D (metadata only) with 3
+learning rates × 3 seeds, picks each variant's learning rate on the validation MSE, and reports test MSE, correlation,
+the allocation gain over uniform on the test labels, and paired contrasts with bootstrap intervals
+(`results/feature_ablation/{tag}_summary.txt`). Tests: `verification/meta_features/`.
 
 **4. Allocate (batches of 64 questions sharing 64 × B tokens; each question 64–4096)**
 ```bash
@@ -313,6 +333,11 @@ and evals cover all 1,319.
 - **KV cache.** Qwen3-8B needs ~147 KB per token vs ~57 KB for R1-7B, so long budgets cause KV-cache preemptions
   (warnings in the logs). They cost speed only: the guidance state is recomputed from the generated tokens
   (bookkeeping checked exact under preemption, `verification/vllm_bg_verify`).
+- **Qwen3 GSM8K MLP: train with `--lr 1e-4`.** 81% of its training questions are correct at every budget, and at the
+  default `--lr 1e-3` the sigmoid output saturates at 1.0 in the first epoch (two seeds tried): every prediction is
+  1.000, Pearson r is nan, the MSE is worse than the mean-curve baseline, and the knapsack ties and gives every
+  question 64 tokens. At `1e-4` (best epoch 17) the test MSE is 0.0370 vs 0.0406 for the baseline, r ≈ 0.33 at
+  512–1024. A collapsed run shows it in the log (`mean prediction 1.000`, r `nan`), so check any new run for this.
 
 **Checking a new BudgetGuidance checkpoint.** The HF reference implementation and the vLLM-vs-HF checker live in
 `~/BudgetGuidance` (they need its patched transformers), e.g. for Qwen3:
